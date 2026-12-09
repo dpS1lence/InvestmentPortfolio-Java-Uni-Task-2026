@@ -1,6 +1,7 @@
 package app;
 
 import java.sql.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -64,6 +65,36 @@ public class AssetRepository {
             }
         }
         return result;
+    }
+
+    public int insert(Asset a) throws SQLException {
+        String sql = """
+            INSERT INTO ASSETS (SYMBOL, NAME, TYPEID, CURRENCY, CURRENTPRICE, PRICEUPDATED)
+            VALUES (?, ?, (SELECT TYPEID FROM ASSETTYPES WHERE NAME = ?), ?, ?, ?)
+        """;
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, a.getSymbol());
+            stmt.setString(2, a.getName());
+            stmt.setString(3, a.getType());
+            stmt.setString(4, a.getCurrency());
+            stmt.setDouble(5, a.getCurrentPrice());
+            stmt.setString(6, a.getPriceUpdated());
+            return stmt.executeUpdate();
+        }
+    }
+
+    public int updatePrice(int id, double price) throws SQLException {
+        String sql = """
+            UPDATE ASSETS
+            SET CURRENTPRICE = ?, PRICEUPDATED = ?
+            WHERE ASSETID = ?
+        """;
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setDouble(1, price);
+            stmt.setString(2, LocalDate.now().toString());
+            stmt.setInt(3, id);
+            return stmt.executeUpdate();
+        }
     }
 
     private Asset readAsset(ResultSet rs) throws SQLException {

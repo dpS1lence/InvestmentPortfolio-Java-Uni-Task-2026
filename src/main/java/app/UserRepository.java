@@ -24,7 +24,7 @@ public class UserRepository {
             stmt.setString(1, userName);
             stmt.setString(2, new String(password));
             try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) //има ли ред за четене?
+                if (rs.next()) 
                     user = new User(
                         rs.getInt("userid"),
                         rs.getString("username"),
