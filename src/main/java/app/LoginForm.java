@@ -9,10 +9,6 @@ import java.util.Arrays;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
-/**
- * Начален прозорец — вход в приложението.
- * Тук е main(): отваря базата веднъж и я подава на следващите форми.
- */
 public class LoginForm extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginForm.class.getName());
@@ -29,7 +25,6 @@ public class LoginForm extends javax.swing.JFrame {
         loadIcon();
     }
 
-    // картинките са в src/main/resources и се зареждат с getResource
     private void loadIcon() {
         java.net.URL url = getClass().getResource("/images/lock.png");
         if (url != null) {
@@ -127,9 +122,8 @@ public class LoginForm extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, ex.getMessage(),
                     "Грешка в базата", JOptionPane.ERROR_MESSAGE);
             return;
-        } finally {
-            Arrays.fill(pass, '\0'); // паролата не остава в паметта
         }
+        Arrays.fill(pass, '\0');
 
         if (user == null) {
             txtUser.setBackground(Color.red);
@@ -141,13 +135,8 @@ public class LoginForm extends javax.swing.JFrame {
             return;
         }
 
-        // TODO: отворете администраторската или клиентската част, например:
-        //   if (user.isAdmin()) new AdminForm(db).setVisible(true);
-        //   else new PortfolioForm(db, user).setVisible(true);
-        //   dispose();
-        JOptionPane.showMessageDialog(this,
-                "Добре дошли, " + user.getFullName() + "!\nРоля: " + user.getStatus(),
-                "Вход", JOptionPane.INFORMATION_MESSAGE);
+        new AssetForm(db).setVisible(true);
+        dispose();
     }//GEN-LAST:event_btnLoginActionPerformed
 
     public static void main(String[] args) {

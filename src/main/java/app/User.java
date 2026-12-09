@@ -1,9 +1,5 @@
 package app;
 
-/**
- * Потребител на приложението. Status е "admin" или "client" —
- * по него LoginForm решава коя част на приложението да отвори.
- */
 public class User {
     private int userID;
     private String userName;
