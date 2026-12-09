@@ -1,0 +1,27 @@
+# Maven
+target/
+
+# NetBeans
+nbproject/private/
+nb-configuration.xml
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Компилирани файлове и архиви
+*.class
+*.zip
+
+# Временни файлове на SQLite (самата portfolio.db СЕ качва в Git!)
+*.db-journal
+*.db-wal
+*.db-shm
+
+# ОС
+.DS_Store
+Thumbs.db
+
+# Временни файлове на Word (докато docs/*.docx е отворен)
+~$*
