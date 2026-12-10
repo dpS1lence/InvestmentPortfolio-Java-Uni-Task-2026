@@ -135,7 +135,11 @@ public class LoginForm extends javax.swing.JFrame {
             return;
         }
 
-        new AssetForm(db).setVisible(true);
+        if (user.isAdmin()) {
+            new AssetForm(db).setVisible(true);
+        } else {
+            new TransactionForm(db, user).setVisible(true);
+        }
         dispose();
     }//GEN-LAST:event_btnLoginActionPerformed
 
