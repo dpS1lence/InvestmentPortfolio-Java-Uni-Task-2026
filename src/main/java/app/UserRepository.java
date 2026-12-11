@@ -9,10 +9,7 @@ public class UserRepository {
         conn = db.getConnection();
     }
 
-    //1. какво искам да постигна?
-    //да вляза като потребител с дадено име и парола
-    //2. какъв ще е резултатът
-    //или има такъв user, или няма -> User или null
+
     public User login(String userName, char[] password) throws SQLException {
         String sql = """
             SELECT USERID, USERNAME, FULLNAME, STATUS

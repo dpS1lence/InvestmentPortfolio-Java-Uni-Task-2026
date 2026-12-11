@@ -4,6 +4,7 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.ImageIcon;
 import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
@@ -32,8 +33,18 @@ public class AssetForm extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         tblAssets.setModel(tableModel);
         tblAssets.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        loadIcon();
         loadFromDb();
         fillTypes();
+    }
+
+    private void loadIcon() {
+        java.net.URL url = getClass().getResource("/images/lock.png");
+        if (url != null) {
+            ImageIcon icon = new ImageIcon(url);
+            setIconImage(icon.getImage());
+            lblHeader.setIcon(icon);
+        }
     }
 
     private void loadFromDb() {
@@ -117,6 +128,8 @@ public class AssetForm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pnlHeader = new javax.swing.JPanel();
+        lblHeader = new javax.swing.JLabel();
         lblType = new javax.swing.JLabel();
         cmbType = new javax.swing.JComboBox<>();
         lblCount = new javax.swing.JLabel();
@@ -124,9 +137,33 @@ public class AssetForm extends javax.swing.JFrame {
         tblAssets = new javax.swing.JTable();
         btnAdd = new javax.swing.JButton();
         btnUpdatePrice = new javax.swing.JButton();
+        btnLogout = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Активи");
+        setTitle("Администрация — Активи");
+
+        pnlHeader.setBackground(new java.awt.Color(45, 55, 72));
+
+        lblHeader.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblHeader.setForeground(new java.awt.Color(255, 255, 255));
+        lblHeader.setText("Администраторски панел — Активи");
+
+        javax.swing.GroupLayout pnlHeaderLayout = new javax.swing.GroupLayout(pnlHeader);
+        pnlHeader.setLayout(pnlHeaderLayout);
+        pnlHeaderLayout.setHorizontalGroup(
+            pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlHeaderLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        pnlHeaderLayout.setVerticalGroup(
+            pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlHeaderLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
 
         lblType.setText("Вид актив:");
 
@@ -140,10 +177,14 @@ public class AssetForm extends javax.swing.JFrame {
         btnUpdatePrice.setText("Промяна на цена");
         btnUpdatePrice.addActionListener(this::btnUpdatePriceActionPerformed);
 
+        btnLogout.setText("Изход");
+        btnLogout.addActionListener(this::btnLogoutActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -158,13 +199,15 @@ public class AssetForm extends javax.swing.JFrame {
                         .addComponent(btnAdd)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnUpdatePrice)
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnLogout)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
+                .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblType)
                     .addComponent(cmbType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -174,7 +217,8 @@ public class AssetForm extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAdd)
-                    .addComponent(btnUpdatePrice))
+                    .addComponent(btnUpdatePrice)
+                    .addComponent(btnLogout))
                 .addContainerGap())
         );
 
@@ -278,13 +322,21 @@ public class AssetForm extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnUpdatePriceActionPerformed
 
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        new LoginForm(db).setVisible(true);
+        dispose();
+    }//GEN-LAST:event_btnLogoutActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnLogout;
     private javax.swing.JButton btnUpdatePrice;
     private javax.swing.JComboBox<String> cmbType;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblCount;
+    private javax.swing.JLabel lblHeader;
     private javax.swing.JLabel lblType;
+    private javax.swing.JPanel pnlHeader;
     private javax.swing.JTable tblAssets;
     // End of variables declaration//GEN-END:variables
 }
