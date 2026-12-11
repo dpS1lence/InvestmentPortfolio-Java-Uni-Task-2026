@@ -1,6 +1,10 @@
 package app;
 
 import java.awt.Image;
+import java.io.File;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -8,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.ImageIcon;
 import javax.swing.JComboBox;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
@@ -129,7 +134,16 @@ public class TransactionForm extends javax.swing.JFrame {
         }
         return value;
     }
+private String number(double value) {
+    return String.valueOf(value).replace('.', ',');
+}
 
+private String clean(String text) {
+    if (text == null) {
+        return "";
+    }
+    return text.replace(';', ' ');
+}
     private Transaction askTransaction(String title, Transaction old) {
         List<Asset> assets;
         try {
@@ -245,6 +259,7 @@ public class TransactionForm extends javax.swing.JFrame {
         btnDelete = new javax.swing.JButton();
         btnHoldings = new javax.swing.JButton();
         btnLogout = new javax.swing.JButton();
+        btnCSV = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Моите сделки");
@@ -298,6 +313,9 @@ public class TransactionForm extends javax.swing.JFrame {
         btnLogout.setText("Изход");
         btnLogout.addActionListener(this::btnLogoutActionPerformed);
 
+        btnCSV.setText("Експорт в CSV");
+        btnCSV.addActionListener(this::btnCSVActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -327,6 +345,8 @@ public class TransactionForm extends javax.swing.JFrame {
                         .addComponent(btnDelete)
                         .addGap(18, 18, 18)
                         .addComponent(btnHoldings)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnCSV)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnLogout)))
                 .addContainerGap())
@@ -351,7 +371,8 @@ public class TransactionForm extends javax.swing.JFrame {
                     .addComponent(btnEdit)
                     .addComponent(btnDelete)
                     .addComponent(btnHoldings)
-                    .addComponent(btnLogout))
+                    .addComponent(btnLogout)
+                    .addComponent(btnCSV))
                 .addContainerGap())
         );
 
@@ -432,8 +453,51 @@ public class TransactionForm extends javax.swing.JFrame {
         dispose();
     }//GEN-LAST:event_btnLogoutActionPerformed
 
+    private void btnCSVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCSVActionPerformed
+       if (shown.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Няма сделки за експорт.",
+                "Празна таблица", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+    JFileChooser chooser = new JFileChooser();
+    chooser.setSelectedFile(new File("sdelki.csv"));
+    if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+        return;
+    }
+    File file = chooser.getSelectedFile();
+    if (!file.getName().toLowerCase().endsWith(".csv")) {
+        file = new File(file.getPath() + ".csv");
+    }
+    if (file.exists()) {
+        int answer = JOptionPane.showConfirmDialog(this,
+                "Файлът вече съществува. Да го презапиша ли?", "Презаписване",
+                JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        if (answer != JOptionPane.YES_OPTION) {
+            return;
+        }
+    }
+    try (PrintWriter writer = new PrintWriter(file, StandardCharsets.UTF_8)) {
+        writer.print('\uFEFF');
+        writer.println(String.join(";", COLUMNS));
+        for (Transaction t : shown) {
+            writer.println(t.getTradeDate() + ";" + t.getAssetSymbol() + ";"
+                    + clean(t.getAssetName()) + ";" + t.getType() + ";"
+                    + number(t.getQuantity()) + ";" + number(t.getPrice()) + ";"
+                    + number(t.getFee()) + ";" + t.getCurrency() + ";"
+                    + clean(t.getNote()));
+        }
+    } catch (IOException ex) {
+        JOptionPane.showMessageDialog(this, ex.getMessage(),
+                "Грешка при запис", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+    JOptionPane.showMessageDialog(this, "Експортирани сделки: " + shown.size(),
+            "Експорт в CSV", JOptionPane.INFORMATION_MESSAGE);  // TODO add your handling code here:
+    }//GEN-LAST:event_btnCSVActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnCSV;
     private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnEdit;
     private javax.swing.JButton btnHoldings;
